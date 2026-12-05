@@ -116,6 +116,9 @@ jobs:
           OMCSI_API_BASE: http://localhost:8092
           OMCSI_DEPLOY_TOKEN: ${{ secrets.OMCSI_DEPLOY_TOKEN }}
           DPM_JAR_PATH: ${{ steps.jar.outputs.path }}
+          # Seeded as DPM's githubToken: anonymous lookups share the runner IP's 60/hour budget,
+          # and 5 of 14 scheduled runs failed on "could not reach GitHub" (2026-11-20..12-05).
+          DPM_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python integration-test/test_dpm.py
 
       - name: Tear down OMCSI stack
